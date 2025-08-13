@@ -1,0 +1,1322 @@
+:root {
+  --bg: #0F172A;
+  --bg-light: #1E293B;
+  --text: #F8FAFC;
+  --text-dim: #94A3B8;
+  --primary: #3B82F6;
+  --primary-light: #60A5FA;
+  --success: #10B981;
+  --warning: #F59E0B;
+  --danger: #EF4444;
+  --border: rgba(255, 255, 255, 0.1);
+  --shadow: rgba(0, 0, 0, 0.2);
+}
+
+/* Base styles */
+body.grainee-theme {
+  background-color: var(--bg);
+  font-family: "Recoleta", "Poppins", "Arial", sans-serif;
+  color: var(--text);
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  position: relative;
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+
+body.grainee-theme::before,
+body.grainee-theme::after {
+  position: absolute;
+  left: 0;
+  top: 0;
+  content: '';
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  opacity: 0.1;
+}
+
+body.grainee-theme::before {
+  background: #1a1a1a;
+  filter: url(#noiseFilter);
+}
+
+/* Optimized scroll behavior */
+body.grainee-theme {
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+
+body.grainee-theme * {
+  scroll-margin-top: 100px;
+}
+
+/* Header and navigation */
+body.grainee-theme .dashboard-header {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 1.5em 2em;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  background-color: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  margin-bottom: 2em;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  position: sticky;
+  top: 1em;
+  z-index: 100;
+}
+
+body.grainee-theme .left-nav {
+  display: flex;
+  align-items: center;
+  gap: 3em;
+}
+
+body.grainee-theme .dashboard-title {
+  font-size: 28px;
+  font-weight: 500;
+  margin: 0;
+  white-space: nowrap;
+  position: relative;
+  padding-right: 2em;
+}
+
+body.grainee-theme .dashboard-title::after {
+  content: '';
+  position: absolute;
+  height: 30px;
+  width: 1px;
+  background-color: rgba(255, 255, 255, 0.2);
+  right: 1em;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+body.grainee-theme .user-info {
+  display: flex;
+  align-items: center;
+  gap: 1.5em;
+  background-color: rgba(255, 255, 255, 0.3);
+  padding: 0.5em 1em;
+  border-radius: 50px;
+}
+
+body.grainee-theme .user-info span {
+  font-size: 16px;
+  font-weight: 500;
+}
+
+body.grainee-theme .logout-btn {
+  border: 1px solid var(--text);
+  background-color: var(--text);
+  color: #DED3B6;
+  padding: 0.5em 1.5em;
+  font-size: 14px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  border-radius: 50px;
+}
+
+body.grainee-theme .logout-btn:hover {
+  opacity: 0.9;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Navigation menu */
+body.grainee-theme .nav-menu {
+  display: flex;
+  align-items: center;
+}
+
+body.grainee-theme .nav-menu ul {
+  display: flex;
+  gap: 1.2em;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+body.grainee-theme .nav-menu a {
+  color: var(--text-dim);
+  text-decoration: none;
+  font-size: 15px;
+  position: relative;
+  padding: 0.5em 0.8em;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+body.grainee-theme .nav-menu a:hover,
+body.grainee-theme .nav-menu a.active {
+  color: var(--text);
+  background-color: var(--bg-light);
+  box-shadow: 0 2px 8px var(--shadow);
+}
+
+body.grainee-theme .nav-menu a.active {
+  font-weight: 500;
+}
+
+body.grainee-theme .nav-menu a.active::before {
+  content: '';
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background-color: var(--primary);
+  bottom: -2px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* Enhanced navigation animations */
+body.grainee-theme .nav-menu a.navigating {
+  animation: nav-click 0.3s ease;
+}
+
+@keyframes nav-click {
+  0% { transform: scale(1); }
+  50% { transform: scale(0.95); }
+  100% { transform: scale(1); }
+}
+
+body.grainee-theme .search-input.searching {
+  animation: search-pulse 0.3s ease;
+}
+
+@keyframes search-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(237, 183, 77, 0.4); }
+  70% { box-shadow: 0 0 0 5px rgba(237, 183, 77, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(237, 183, 77, 0); }
+}
+
+body.grainee-theme .search-input {
+  transition: all 0.3s ease;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+body.grainee-theme .search-input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+
+/* Dashboard stats */
+body.grainee-theme .dashboard-stats {
+  display: flex;
+  justify-content: space-between;
+  gap: 2em;
+  padding: 2em;
+}
+
+body.grainee-theme .stat-card {
+  flex: 1;
+  background: var(--bg-light);
+  border: 1px solid var(--border);
+  padding: 2em;
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px var(--shadow);
+  transition: transform 0.3s ease;
+}
+
+body.grainee-theme .stat-card:hover {
+  transform: translateY(-4px);
+}
+
+body.grainee-theme .stat-card h3 {
+  font-size: 20px;
+  font-weight: normal;
+  margin-bottom: 0.5em;
+  color: var(--text-dim);
+}
+
+body.grainee-theme .stat-number {
+  font-size: 40px;
+  font-weight: bold;
+  margin-bottom: 0.5em;
+  color: var(--text);
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+body.grainee-theme .view-more {
+  color: var(--text);
+  text-decoration: none;
+  font-size: 16px;
+  border-bottom: 1px solid var(--text);
+  padding-bottom: 0.2em;
+}
+
+/* Blobs for stat cards */
+body.grainee-theme .stat-card:nth-child(1) {
+  position: relative;
+}
+
+body.grainee-theme .stat-card:nth-child(1)::after {
+  content: '';
+  position: absolute;
+  top: 20%;
+  right: -30px;
+  width: 150px;
+  height: 150px;
+  background-color: var(--primary);
+  border-radius: 100px;
+  filter: blur(60px);
+  z-index: -1;
+  animation: primary 8s infinite ease;
+}
+
+body.grainee-theme .stat-card:nth-child(2)::after {
+  content: '';
+  position: absolute;
+  top: 10%;
+  right: -20px;
+  width: 150px;
+  height: 150px;
+  background-color: var(--primary-light);
+  border-radius: 100px;
+  filter: blur(60px);
+  z-index: -1;
+  animation: primary-light 8s infinite ease;
+}
+
+body.grainee-theme .stat-card:nth-child(3)::after {
+  content: '';
+  position: absolute;
+  top: 20%;
+  right: -20px;
+  width: 150px;
+  height: 150px;
+  background-color: var(--success);
+  border-radius: 100px;
+  filter: blur(60px);
+  z-index: -1;
+  animation: success 8s infinite ease;
+}
+
+/* Dashboard content */
+body.grainee-theme .dashboard-content {
+  padding: 2em;
+  display: flex;
+  flex-direction: column;
+  gap: 2em;
+  background-color: var(--bg);
+}
+
+body.grainee-theme .card {
+  background: var(--bg-light);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 2em;
+  box-shadow: 0 4px 6px var(--shadow);
+  transition: transform 0.3s ease;
+}
+
+body.grainee-theme .card:hover {
+  transform: translateY(-2px);
+}
+
+body.grainee-theme .card-title {
+  font-size: 24px;
+  font-weight: 500;
+  margin-bottom: 1em;
+  color: var(--text);
+  position: relative;
+  padding-bottom: 0.5em;
+}
+
+body.grainee-theme .card-title::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 50px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--primary), var(--primary-light));
+  border-radius: 3px;
+}
+
+/* Table styling */
+body.grainee-theme table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--bg-light);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+body.grainee-theme table th,
+body.grainee-theme table td {
+  padding: 1em;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+body.grainee-theme table th {
+  font-weight: 500;
+  font-size: 16px;
+  background: var(--bg-light);
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+body.grainee-theme table td {
+  font-size: 14px;
+  color: var(--text);
+}
+
+body.grainee-theme .action-btn {
+  display: inline-block;
+  padding: 0.5em 1em;
+  border-radius: 6px;
+  font-size: 14px;
+  text-decoration: none;
+  color: var(--text);
+  margin-right: 0.5em;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+body.grainee-theme .action-btn.edit {
+  background-color: var(--warning);
+  border: none;
+}
+
+body.grainee-theme .action-btn.delete {
+  background-color: var(--danger);
+  border: none;
+}
+
+body.grainee-theme .action-btn:hover {
+  opacity: 0.9;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px var(--shadow);
+}
+
+/* Animations */
+@keyframes primary {
+  0% {transform: scale(1);}
+  30% {transform: scale(1.2);}
+  60% {transform: scale(1.3);}
+  100% {transform: scale(1);}
+}
+
+@keyframes primary-light {
+  0% {transform: scale(1.2);}
+  30% {transform: scale(1);}
+  60% {transform: scale(1);}
+  100% {transform: scale(1.2);}
+}
+
+@keyframes success {
+  0% {transform: scale(1.2);}
+  30% {transform: scale(1);}
+  60% {transform: scale(1);}
+  100% {transform: scale(1.2);}
+}
+
+/* Responsive styles */
+@media only screen and (max-width: 1000px) {
+  body.grainee-theme .dashboard-stats,
+  body.grainee-theme .dashboard-content {
+    flex-direction: column;
+  }
+  
+  body.grainee-theme .dashboard-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1em;
+  }
+  
+  body.grainee-theme .left-nav {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1em;
+    width: 100%;
+  }
+  
+  body.grainee-theme .nav-menu ul {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  
+  body.grainee-theme .user-info {
+    width: 100%;
+    justify-content: space-between;
+  }
+  
+  body.grainee-theme .stat-card {
+    margin-bottom: 1em;
+  }
+  
+  body.grainee-theme .card {
+    margin-bottom: 1em;
+  }
+}
+
+/* Card header with actions */
+body.grainee-theme .card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5em;
+}
+
+body.grainee-theme .card-actions {
+  display: flex;
+  gap: 1em;
+}
+
+body.grainee-theme .search-input,
+body.grainee-theme .filter-select {
+  padding: 0.5em 1em;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+/* Form styles */
+body.grainee-theme .form-row {
+  display: flex;
+  gap: 1.5em;
+}
+
+body.grainee-theme .form-row .form-group {
+  flex: 1;
+}
+
+body.grainee-theme textarea {
+  width: 100%;
+  padding: 0.7em;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+  resize: vertical;
+}
+
+body.grainee-theme select {
+  width: 100%;
+  padding: 0.7em;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+  background-color: white;
+}
+
+body.grainee-theme .form-actions {
+  margin-top: 1.5em;
+  text-align: right;
+}
+
+/* Grid layout for candidates */
+body.grainee-theme .candidates-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 1.5em;
+}
+
+body.grainee-theme .candidate-card {
+  background-color: rgba(255, 255, 255, 0.7);
+  border-radius: 10px;
+  padding: 1.5em;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  opacity: 0;
+  transform: translateY(10px);
+  animation: fade-in 0.3s ease forwards;
+}
+
+body.grainee-theme .candidate-header {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  margin-bottom: 1em;
+}
+
+body.grainee-theme .candidate-avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background-color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  font-weight: bold;
+  color: var(--text);
+}
+
+body.grainee-theme .candidate-info h3 {
+  margin: 0;
+  font-size: 18px;
+}
+
+body.grainee-theme .candidate-email {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 14px;
+}
+
+body.grainee-theme .candidate-details {
+  margin-bottom: 1em;
+}
+
+body.grainee-theme .detail-item {
+  display: flex;
+  margin-bottom: 0.5em;
+}
+
+body.grainee-theme .detail-label {
+  font-weight: 500;
+  width: 120px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+body.grainee-theme .candidate-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em;
+  margin-top: 1em;
+}
+
+/* Job cards */
+body.grainee-theme .jobs-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1em;
+}
+
+body.grainee-theme .job-card {
+  background-color: rgba(255, 255, 255, 0.7);
+  border-radius: 10px;
+  padding: 1.5em;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  opacity: 0;
+  transform: translateY(10px);
+  animation: fade-in 0.3s ease forwards;
+}
+
+body.grainee-theme .job-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1em;
+}
+
+body.grainee-theme .job-title-section h3 {
+  margin: 0;
+  font-size: 20px;
+}
+
+body.grainee-theme .job-department {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 14px;
+}
+
+body.grainee-theme .job-status {
+  padding: 0.3em 0.8em;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+body.grainee-theme .job-status.open {
+  background-color: var(--success);
+  color: white;
+}
+
+body.grainee-theme .job-status.closed {
+  background-color: var(--danger);
+  color: white;
+}
+
+body.grainee-theme .job-status.draft {
+  background-color: var(--primary);
+}
+
+body.grainee-theme .job-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1em 2em;
+  margin-bottom: 1em;
+}
+
+body.grainee-theme .job-description {
+  margin-bottom: 1em;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+body.grainee-theme .job-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em;
+}
+
+/* Application cards */
+body.grainee-theme .applications-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5em;
+}
+
+body.grainee-theme .application-card {
+  background-color: rgba(255, 255, 255, 0.7);
+  border-radius: 10px;
+  padding: 1.5em;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  opacity: 0;
+  transform: translateY(10px);
+  animation: fade-in 0.3s ease forwards;
+}
+
+body.grainee-theme .application-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1.5em;
+}
+
+body.grainee-theme .application-title-section h3 {
+  margin: 0;
+  font-size: 20px;
+}
+
+body.grainee-theme .application-job {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 14px;
+}
+
+body.grainee-theme .application-status {
+  padding: 0.3em 0.8em;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+body.grainee-theme .application-status.pending {
+  background-color: var(--primary);
+}
+
+body.grainee-theme .application-status.reviewed {
+  background-color: #6FB1E4;
+  color: white;
+}
+
+body.grainee-theme .application-status.interview {
+  background-color: #9A66EB;
+  color: white;
+}
+
+body.grainee-theme .application-status.rejected {
+  background-color: #ff4757;
+  color: white;
+  padding: 0.3em 0.8em;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+body.grainee-theme .application-status.hired {
+  background-color: var(--success);
+  color: white;
+}
+
+body.grainee-theme .application-details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5em;
+  margin-bottom: 1.5em;
+}
+
+body.grainee-theme .application-info {
+  grid-column: 1;
+}
+
+body.grainee-theme .application-notes,
+body.grainee-theme .application-admin-notes {
+  background-color: rgba(255, 255, 255, 0.5);
+  padding: 1em;
+  border-radius: 8px;
+}
+
+body.grainee-theme .application-notes {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+body.grainee-theme .application-admin-notes {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+body.grainee-theme .application-notes h4,
+body.grainee-theme .application-admin-notes h4 {
+  margin-top: 0;
+  margin-bottom: 0.5em;
+  font-size: 16px;
+}
+
+body.grainee-theme .application-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em;
+}
+
+body.grainee-theme .resume-link {
+  color: #2C7BE5;
+  text-decoration: underline;
+}
+
+/* Modal */
+body.grainee-theme .modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+body.grainee-theme .modal-content {
+  background-color: var(--bg);
+  margin: 10% auto;
+  padding: 2em;
+  border-radius: 10px;
+  width: 60%;
+  max-width: 600px;
+  position: relative;
+}
+
+body.grainee-theme .close-modal {
+  position: absolute;
+  right: 20px;
+  top: 15px;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+/* Responsive adjustments */
+@media only screen and (max-width: 1000px) {
+  body.grainee-theme .application-details {
+    grid-template-columns: 1fr;
+  }
+  
+  body.grainee-theme .application-notes,
+  body.grainee-theme .application-admin-notes {
+    grid-column: 1;
+  }
+  
+  body.grainee-theme .application-notes {
+    grid-row: 2;
+  }
+  
+  body.grainee-theme .application-admin-notes {
+    grid-row: 3;
+  }
+  
+  body.grainee-theme .card-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1em;
+  }
+  
+  body.grainee-theme .card-actions {
+    width: 100%;
+  }
+  
+  body.grainee-theme .form-row {
+    flex-direction: column;
+    gap: 1em;
+  }
+  
+  body.grainee-theme .modal-content {
+    width: 90%;
+    margin: 20% auto;
+  }
+}
+
+/* Add a subtle delay effect to the grid items */
+body.grainee-theme .candidates-grid .candidate-card,
+body.grainee-theme .jobs-list .job-card,
+body.grainee-theme .applications-list .application-card {
+  opacity: 0;
+  transform: translateY(10px);
+  animation: fade-in 0.3s ease forwards;
+}
+
+@keyframes fade-in {
+  0% { opacity: 0; transform: translateY(10px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* Delay the animation for each card */
+body.grainee-theme .candidates-grid .candidate-card:nth-child(1),
+body.grainee-theme .jobs-list .job-card:nth-child(1),
+body.grainee-theme .applications-list .application-card:nth-child(1) {
+  animation-delay: 0.1s;
+}
+
+body.grainee-theme .candidates-grid .candidate-card:nth-child(2),
+body.grainee-theme .jobs-list .job-card:nth-child(2),
+body.grainee-theme .applications-list .application-card:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+body.grainee-theme .candidates-grid .candidate-card:nth-child(3),
+body.grainee-theme .jobs-list .job-card:nth-child(3),
+body.grainee-theme .applications-list .application-card:nth-child(3) {
+  animation-delay: 0.2s;
+}
+
+body.grainee-theme .candidates-grid .candidate-card:nth-child(4),
+body.grainee-theme .jobs-list .job-card:nth-child(4),
+body.grainee-theme .applications-list .application-card:nth-child(4) {
+  animation-delay: 0.25s;
+}
+
+body.grainee-theme .candidates-grid .candidate-card:nth-child(5),
+body.grainee-theme .jobs-list .job-card:nth-child(5),
+body.grainee-theme .applications-list .application-card:nth-child(5) {
+  animation-delay: 0.3s;
+}
+
+body.grainee-theme .candidates-grid .candidate-card:nth-child(n+6),
+body.grainee-theme .jobs-list .job-card:nth-child(n+6),
+body.grainee-theme .applications-list .application-card:nth-child(n+6) {
+  animation-delay: 0.35s;
+}
+
+/* New integrated navbar */
+body.grainee-theme .main-navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--bg-light);
+  border-bottom: 1px solid var(--border);
+  padding: 0.8em 1.5em;
+  border-radius: 10px;
+  margin-bottom: 2em;
+  position: sticky;
+  top: 10px;
+  z-index: 1000;
+  box-shadow: 0 4px 15px var(--shadow);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transform: translateZ(0);
+  will-change: transform;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body.grainee-theme .navbar-logo {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  padding: 0 0.5em;
+  color: var(--text);
+  background: linear-gradient(45deg, var(--primary), var(--primary-light));
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  position: relative;
+}
+
+body.grainee-theme .navbar-menu {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+body.grainee-theme .navbar-menu ul {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 1.5em;
+  transform: translateZ(0);
+}
+
+body.grainee-theme .navbar-menu ul li {
+  position: relative;
+}
+
+body.grainee-theme .navbar-menu ul a {
+  display: block;
+  padding: 0.8em 1.2em;
+  color: var(--text-dim);
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 500;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  border-radius: 6px;
+  transform: translateZ(0);
+}
+
+body.grainee-theme .navbar-menu ul a:hover {
+  color: var(--text);
+  background-color: rgba(255, 255, 255, 0.1);
+  transform: translateY(-1px);
+}
+
+body.grainee-theme .navbar-menu ul a.active {
+  color: var(--text);
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+body.grainee-theme .navbar-menu ul a.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 15px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--primary), var(--primary-light));
+  border-radius: 3px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body.grainee-theme .navbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  transform: translateZ(0);
+}
+
+body.grainee-theme .welcome-message {
+  font-size: 14px;
+  color: var(--text);
+  opacity: 0.8;
+}
+
+body.grainee-theme .logout-btn {
+  background-color: var(--text);
+  color: #DED3B6;
+  border: none;
+  padding: 0.7em 1.2em;
+  font-size: 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+body.grainee-theme .logout-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+/* Page title styles */
+body.grainee-theme .page-title {
+  font-size: 28px;
+  font-weight: 500;
+  margin: 0 0 1.2em 0;
+  position: relative;
+  display: inline-block;
+  padding-bottom: 0.3em;
+}
+
+body.grainee-theme .page-title::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 50px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--primary), var(--primary-light));
+  border-radius: 3px;
+}
+
+/* Responsive styles for navbar */
+@media (max-width: 1000px) {
+  body.grainee-theme .main-navbar {
+    position: relative;
+    top: 0;
+    margin: 1em;
+    padding: 1em;
+  }
+  
+  body.grainee-theme .navbar-menu ul {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5em;
+  }
+  
+  body.grainee-theme .navbar-menu ul a {
+    padding: 0.6em 1em;
+    font-size: 14px;
+  }
+  
+  body.grainee-theme .navbar-actions {
+    flex-direction: column;
+    width: 100%;
+    gap: 0.8em;
+  }
+  
+  body.grainee-theme .navbar-actions .action-btn {
+    width: 100%;
+    justify-content: center;
+  }
+  
+  body.grainee-theme .welcome-message {
+    text-align: center;
+  }
+  
+  body.grainee-theme .logout-btn {
+    width: 100%;
+  }
+}
+
+/* Sticky navbar optimization */
+body.grainee-theme .main-navbar.sticky {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  margin: 10px;
+  animation: navbar-sticky 0.3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  z-index: 1000;
+  transform: translateZ(0);
+  will-change: transform;
+}
+
+@keyframes navbar-sticky {
+  from {
+    transform: translateY(-20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Scroll performance optimization */
+body.grainee-theme .main-content {
+  transform: translateZ(0);
+  will-change: transform;
+  backface-visibility: hidden;
+  perspective: 1000px;
+}
+
+/* ATS Resume Checker styles */
+body.grainee-theme .card-description {
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 1.5em;
+  font-size: 15px;
+}
+
+body.grainee-theme .ats-form input[type="file"] {
+  padding: 10px;
+  border: 1px dashed rgba(255, 255, 255, 0.3);
+  background-color: rgba(255, 255, 255, 0.3);
+  border-radius: 8px;
+  width: 100%;
+  cursor: pointer;
+}
+
+body.grainee-theme .ats-form small {
+  display: block;
+  color: rgba(255, 255, 255, 0.5);
+  margin-top: 5px;
+  font-size: 12px;
+}
+
+/* ATS Results styling */
+body.grainee-theme .ats-result {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 2em;
+}
+
+body.grainee-theme .ats-score-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2em;
+}
+
+body.grainee-theme .ats-score-circle {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background: conic-gradient(
+    var(--primary) calc(var(--score) * 1%),
+    rgba(255, 255, 255, 0.1) 0
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+body.grainee-theme .ats-score-circle::before {
+  content: '';
+  position: absolute;
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.8);
+}
+
+body.grainee-theme .ats-score-value {
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--text);
+  position: relative;
+  z-index: 2;
+}
+
+body.grainee-theme .ats-score-label {
+  position: relative;
+  z-index: 2;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+body.grainee-theme .ats-score-breakdown {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1em;
+}
+
+body.grainee-theme .score-component {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+}
+
+body.grainee-theme .component-label {
+  width: 80px;
+  font-size: 14px;
+}
+
+body.grainee-theme .component-bar {
+  flex: 1;
+  height: 10px;
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+body.grainee-theme .component-fill {
+  height: 100%;
+  background: linear-gradient(to right, var(--primary), var(--primary-light));
+  border-radius: 5px;
+}
+
+body.grainee-theme .component-value {
+  width: 40px;
+  font-size: 12px;
+  text-align: right;
+}
+
+body.grainee-theme .ats-details {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5em;
+}
+
+body.grainee-theme .ats-section {
+  background-color: rgba(255, 255, 255, 0.3);
+  padding: 1.2em;
+  border-radius: 8px;
+}
+
+body.grainee-theme .ats-section h3 {
+  margin: 0 0 1em 0;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+body.grainee-theme .keyword-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em;
+}
+
+body.grainee-theme .keyword-tag {
+  background-color: rgba(237, 183, 77, 0.2);
+  color: var(--text);
+  padding: 0.4em 0.8em;
+  border-radius: 20px;
+  font-size: 13px;
+}
+
+body.grainee-theme .feedback-list {
+  margin: 0;
+  padding-left: 1.5em;
+}
+
+body.grainee-theme .feedback-list li {
+  margin-bottom: 0.5em;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 14px;
+}
+
+/* Responsive styles for ATS checker */
+@media (max-width: 768px) {
+  body.grainee-theme .ats-result {
+    grid-template-columns: 1fr;
+  }
+}
+
+body.grainee-theme .navbar-actions .action-btn {
+  background-color: rgba(111, 177, 138, 0.2);
+  color: var(--text);
+  border: 1px solid rgba(111, 177, 138, 0.5);
+  padding: 0.5em 1em;
+  border-radius: 6px;
+  font-size: 14px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+}
+
+body.grainee-theme .navbar-actions .action-btn:hover {
+  background-color: var(--success);
+  color: white;
+  transform: translateY(-2px);
+}
+
+body.grainee-theme .navbar-actions .action-btn::before {
+  content: '';
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236FB18A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='22 7 13.5 15.5 8.5 10.5 2 17'%3E%3C/polyline%3E%3Cpolyline points='16 7 22 7 22 13'%3E%3C/polyline%3E%3C/svg%3E");
+  background-size: contain;
+  background-repeat: no-repeat;
+  transition: all 0.3s ease;
+}
+
+body.grainee-theme .navbar-actions .action-btn:hover::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='22 7 13.5 15.5 8.5 10.5 2 17'%3E%3C/polyline%3E%3Cpolyline points='16 7 22 7 22 13'%3E%3C/polyline%3E%3C/svg%3E");
+}
+
+body.grainee-theme .table-container {
+  background: #1a1a1a;
+  border: 1px solid #333;
+} 

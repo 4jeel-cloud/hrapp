@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - HR Management System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="src/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="login-page">
+        <!-- Error message container -->
+        <div id="error-container" class="error-message">
+            <div class="error-content">
+                <i class="fas fa-exclamation-circle"></i>
+                <span id="error-text">Invalid email or password</span>
+            </div>
+        </div>
+        
+        <div class="login-container">
+            <div class="close-button">
+                <i class="fas fa-times"></i>
+            </div>
+            <div class="login-form-section">
+                <div class="app-logo">hrflow</div>
+                <div class="header">
+                    <h1>log into your account</h1>
+                </div>
+                <div class="subheader">Access your HR dashboard</div>
+                <form id="login-form" action="src/php/login.php" method="post">
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" placeholder="yourname@company.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <div class="password-field">
+                            <input type="password" id="password" name="password" placeholder="••••••••••••" required>
+                            <i class="password-toggle fas fa-eye" onclick="togglePasswordVisibility('password')"></i>
+                        </div>
+                        <div class="forgot-password">
+                            <a href="forgot_password.html">Forgot password?</a>
+                        </div>
+                    </div>
+                    <div class="form-group user-type-selection">
+                        <label>Login as:</label>
+                        <div class="radio-buttons">
+                            <label class="radio-button">
+                                <input type="radio" name="user_type" value="candidate" checked>
+                                <span class="radio-label">Candidate</span>
+                            </label>
+                            <label class="radio-button">
+                                <input type="radio" name="user_type" value="admin">
+                                <span class="radio-label">Admin</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <button type="submit" class="btn">log In</button>
+                    </div>
+                </form>
+                <div class="form-footer">
+                    <p>Don't have an account? <a href="signup.html">Sign Up</a></p>
+                </div>
+                <div class="terms">
+                    <a href="#">Terms & Conditions</a>
+                </div>
+            </div>
+            <div class="login-image-section">
+                <img src="src/images/kevin-matos-Nl_FMFpXo2g-unsplash.jpg" alt="HR Management">
+            </div>
+        </div>
+    </div>
+    <script>
+        function togglePasswordVisibility(fieldId) {
+            const passwordField = document.getElementById(fieldId);
+            const toggleIcon = document.querySelector(`#${fieldId} + .password-toggle`);
+            
+            if (passwordField.type === "password") {
+                passwordField.type = "text";
+                toggleIcon.classList.remove("fa-eye");
+                toggleIcon.classList.add("fa-eye-slash");
+            } else {
+                passwordField.type = "password";
+                toggleIcon.classList.remove("fa-eye-slash");
+                toggleIcon.classList.add("fa-eye");
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", function() {
+            // Error handling and animation
+            const urlParams = new URLSearchParams(window.location.search);
+            const error = urlParams.get('error');
+            const errorContainer = document.getElementById('error-container');
+            const errorText = document.getElementById('error-text');
+            
+            if (error) {
+                errorText.textContent = decodeURIComponent(error);
+                errorContainer.classList.add('show');
+                
+                // Shake animation for form inputs
+                const form = document.getElementById('login-form');
+                form.classList.add('shake');
+                
+                // Remove shake after animation completes
+                setTimeout(function() {
+                    form.classList.remove('shake');
+                }, 500);
+                
+                // Hide error message after 5 seconds
+                setTimeout(function() {
+                    errorContainer.classList.remove('show');
+                }, 5000);
+            }
+            
+            // Add validation error handling to form
+            const loginForm = document.getElementById('login-form');
+            loginForm.addEventListener('submit', function(e) {
+                // Your client-side validation could go here if needed
+                const email = document.getElementById('email').value;
+                const password = document.getElementById('password').value;
+                
+                if (!email || !password) {
+                    e.preventDefault();
+                    errorText.textContent = "Please enter both email and password";
+                    errorContainer.classList.add('show');
+                    loginForm.classList.add('shake');
+                    
+                    setTimeout(function() {
+                        loginForm.classList.remove('shake');
+                    }, 500);
+                }
+            });
+        });
+    </script>
+    <script src="src/js/main.js"></script>
+</body>
+</html> 
