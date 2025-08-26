@@ -15,7 +15,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     
     if (empty($email) || empty($password)) {
         // Redirect with error about missing fields
-        header("Location: ../../index.html?error=" . urlencode("Email and password are required"));
+        header("Location: ../../login.html?error=" . urlencode("Email and password are required"));
         exit;
     }
     
@@ -35,7 +35,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             
             // If user selected admin but account is not admin, or vice versa
             if ($is_admin != $requested_admin) {
-                header("Location: ../../index.html?error=" . urlencode("Invalid login for selected account type"));
+                header("Location: ../../login.html?error=" . urlencode("Invalid login for selected account type"));
                 exit;
             }
             
@@ -54,17 +54,17 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             }
         } else {
             // Login failed - redirect with error message
-            header("Location: ../../index.html?error=" . urlencode("Invalid email or password"));
+            header("Location: ../../login.html?error=" . urlencode("Invalid email or password"));
             exit;
         }
     } catch(PDOException $e) {
         // Database error - redirect with generic error message
         error_log("Login error: " . $e->getMessage());
-        header("Location: ../../index.html?error=" . urlencode("An error occurred. Please try again."));
+        header("Location: ../../login.html?error=" . urlencode("An error occurred. Please try again."));
         exit;
     }
 } else {
     // If not a POST request, redirect to login page
-    redirectTo('../../index.html');
+    redirectTo('../../login.html');
 }
 ?> 

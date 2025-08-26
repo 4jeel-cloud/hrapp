@@ -44,7 +44,7 @@ function isAdmin() {
 
 function checkAdminPrivileges() {
     if (!isLoggedIn()) {
-        redirectTo('../../index.html');
+        redirectTo('../../login.html');
     }
     
     if (!isAdmin()) {
@@ -54,7 +54,7 @@ function checkAdminPrivileges() {
 
 function checkCandidatePrivileges() {
     if (!isLoggedIn()) {
-        redirectTo('../../index.html');
+        redirectTo('../../login.html');
     }
     
     if (isAdmin()) {
