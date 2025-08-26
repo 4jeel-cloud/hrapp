@@ -1,0 +1,158 @@
+erDiagram
+    USERS {
+        int id PK
+        varchar username
+        varchar email
+        varchar password
+        varchar first_name
+        varchar last_name
+        enum role
+        enum status
+        boolean is_admin
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    USER_PROFILES {
+        int id PK
+        int user_id UK, FK
+        text address
+        varchar phone
+        date date_of_birth
+        text education
+        text experience
+        text skills
+        varchar resume_path
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    JOB_POSTINGS {
+        int id PK
+        varchar title
+        varchar department
+        varchar location
+        text description
+        text requirements
+        varchar salary_range
+        varchar job_type
+        enum status
+        date closing_date
+        int posted_by FK
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    JOB_APPLICATIONS {
+        int id PK
+        int job_id FK
+        int applicant_id FK
+        varchar resume_path
+        text cover_letter
+        enum status
+        decimal aptitude_test_score
+        text admin_notes
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    APTITUDE_QUESTIONS {
+        int id PK
+        text question
+        json options
+        varchar correct_answer
+        enum question_type
+        enum difficulty_level
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    TEST_RESULTS {
+        int id PK
+        int application_id FK
+        int question_id FK
+        varchar user_answer
+        boolean is_correct
+        timestamp created_at
+    }
+
+    INTERVIEWS {
+        int id PK
+        int application_id FK
+        datetime scheduled_date
+        enum interview_type
+        enum status
+        text feedback
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    INTERVIEW_SCHEDULES {
+        int id PK
+        int application_id FK
+        datetime interview_date
+        varchar interview_type
+        varchar location
+        text notes
+        varchar status
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    FEEDBACK {
+        int id PK
+        int application_id FK
+        int admin_id FK
+        text feedback_text
+        int rating
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    REVIEWS {
+        int id PK
+        int job_id FK
+        int user_id FK
+        int rating
+        text review_text
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    PASSWORD_RESETS {
+        int id PK
+        int user_id FK
+        varchar token
+        datetime expires_at
+        timestamp created_at
+    }
+
+    EMAIL_QUEUE {
+        int id PK
+        int user_id FK
+        int job_id FK
+        varchar email_type
+        enum status
+        datetime scheduled_at
+        datetime sent_at
+        timestamp created_at
+    }
+
+    %% Relationships
+    USERS ||--o{ JOB_POSTINGS : "posted_by"
+    JOB_POSTINGS ||--o{ JOB_APPLICATIONS : "job_id"
+    USERS ||--o{ JOB_APPLICATIONS : "applicant_id"
+    USERS ||--o| USER_PROFILES : "1-1"
+    JOB_APPLICATIONS ||--o{ INTERVIEWS : "application_id"
+    JOB_APPLICATIONS ||--o{ INTERVIEW_SCHEDULES : "application_id"
+    JOB_APPLICATIONS ||--o{ TEST_RESULTS : "application_id"
+    APTITUDE_QUESTIONS ||--o{ TEST_RESULTS : "question_id"
+    JOB_APPLICATIONS ||--o{ FEEDBACK : "application_id"
+    USERS ||--o{ FEEDBACK : "admin_id"
+    USERS ||--o{ PASSWORD_RESETS : "user_id"
+    USERS ||--o{ EMAIL_QUEUE : "user_id"
+    JOB_POSTINGS ||--o{ EMAIL_QUEUE : "job_id"
+    JOB_POSTINGS ||--o{ REVIEWS : "job_id"
+    USERS ||--o{ REVIEWS : "user_id"
+
+

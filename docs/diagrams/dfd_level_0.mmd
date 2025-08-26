@@ -1,0 +1,14 @@
+flowchart TD
+    User["External Entity: User (Candidate/Employer)"]
+    Admin["External Entity: Admin"]
+    System["Process: HR Management System"]
+    DB[("Data Store: Database")] 
+
+    User -- "Login/Signup, Browse Jobs, Apply, Take Tests" --> System
+    Admin -- "Manage Jobs, Applications, Interviews, Feedback" --> System
+    System -- "Store/Retrieve Data" --> DB
+    DB -- "Data (Users, Jobs, Applications, Tests, Interviews, Feedback)" --> System
+    System -- "Emails/Notifications" --> User
+    System -- "Emails/Notifications" --> Admin
+
+

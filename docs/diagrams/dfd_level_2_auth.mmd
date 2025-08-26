@@ -1,0 +1,23 @@
+flowchart TD
+    User[User]
+    A1[Process: Authentication]
+    D1[(Users)]
+    D2[(Password Resets)]
+    EmailSvc[Email SMTP]
+
+    User -->|Signup data| A1
+    A1 -->|Insert new user| D1
+    A1 -->|Welcome email event| EmailSvc
+
+    User -->|Login credentials| A1
+    A1 -->|Validate| D1
+    A1 -->|Session token| User
+
+    User -->|Forgot password email| A1
+    A1 -->|Generate token| D2
+    A1 -->|Reset email| EmailSvc
+    User -->|Reset with token| A1
+    A1 -->|Update password| D1
+    A1 -->|Invalidate token| D2
+
+

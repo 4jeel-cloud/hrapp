@@ -1,0 +1,70 @@
+flowchart TD
+    subgraph External
+        User[User]
+        Admin[Admin]
+        EmailSvc[Email SMTP]
+    end
+
+    subgraph System[HR Management System]
+        A1[Process: Authentication]
+        A2[Process: Profile Management]
+        A3[Process: Job Posting]
+        A4[Process: Job Browsing & Application]
+        A5[Process: ATS/Resume Analysis]
+        A6[Process: Aptitude Test]
+        A7[Process: Interview Scheduling]
+        A8[Process: Feedback & Reviews]
+        A9[Process: Notifications/Email Queue]
+    end
+
+    D1[(Store: Users)]
+    D2[(Store: User Profiles)]
+    D3[(Store: Job Postings)]
+    D4[(Store: Job Applications)]
+    D5[(Store: Aptitude Questions/Results)]
+    D6[(Store: Interviews)]
+    D7[(Store: Feedback/Reviews)]
+    D8[(Store: Password Resets)]
+    D9[(Store: Email Queue)]
+
+    User -->|Credentials| A1
+    A1 -->|Auth result| User
+    A1 <--> D1
+    A1 <--> D8
+
+    User -->|Profile updates| A2
+    A2 <--> D1
+    A2 <--> D2
+
+    Admin -->|Create/Update job| A3
+    A3 <--> D3
+
+    User -->|Browse/Apply| A4
+    A4 <--> D3
+    A4 <--> D4
+
+    User -->|Upload resume| A5
+    A5 -->|ATS score| A4
+
+    User -->|Take test| A6
+    A6 <--> D5
+    A6 -->|Score| A4
+
+    Admin -->|Schedule| A7
+    A7 <--> D6
+    A7 -->|Update status| A4
+
+    Admin -->|Give feedback| A8
+    User -->|Submit review| A8
+    A8 <--> D7
+
+    A1 -->|Email events| A9
+    A3 -->|Email events| A9
+    A4 -->|Email events| A9
+    A6 -->|Email events| A9
+    A7 -->|Email events| A9
+    A8 -->|Email events| A9
+    A9 <--> D9
+    A9 -->|Send email| EmailSvc
+
+
