@@ -1,6 +1,6 @@
 # HRFlow - HR Management System (GitHub Demo)
 
-🚀 **Live Demo**: [View Demo](https://yourusername.github.io/hr-management)
+🚀 **Live Demo**: [View Demo](https://4jeel-cloud.github.io/hrappdemo)
 
 This is the GitHub Pages compatible demo version of the HR Management System, designed for portfolio presentation and easy hosting.
 
@@ -37,8 +37,8 @@ This is the GitHub Pages compatible demo version of the HR Management System, de
 
 ```bash
 # Clone and switch to demo branch
-git clone https://github.com/yourusername/hr-management.git
-cd hr-management
+git clone https://github.com/4jeel-cloud/hrappdemo.git
+cd hrappdemo
 git checkout github-demo
 
 # If you have PHP/MySQL setup:
