@@ -396,7 +396,7 @@ try {
 <body>
     <!-- Demo Banner -->
     <div class="demo-banner">
-        <h4>🚀 Portfolio Demo - HR Management System | <a href="https://github.com/4jeel-cloud/hrappdemo" target="_blank">View on GitHub</a> | <a href="login.html">Admin Login</a></h4>
+        <h4>🚀 Portfolio Demo - HR Management System | <a href="https://github.com/4jeel-cloud/hrapprepo" target="_blank">View on GitHub</a> | <a href="login.html">Admin Login</a></h4>
     </div>
 
     <div class="public-dashboard">
